@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Project Requirements</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 40px;
+        }
+        
+        .form-group:last-of-type {
+            margin-bottom: 0;
+        }
+        
+        label {
+            display: block;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            color: #333;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 80px;
+            transition: border-color 0.2s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+        }
+        
+        .option-btn {
+            padding: 12px 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-align: left;
+        }
+        
+        .option-btn:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .option-btn.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+        
+        .option-btn.multi-select.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+        
+        .multi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        
+        .card-option {
+            padding: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .card-option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .card-option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+        
+        .card-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        
+        .card-subtitle {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        .card-option.selected .card-subtitle {
+            opacity: 0.9;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-secondary:hover {
+            background: #f8f9ff;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .textarea-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Software Project Requirements</h1>
+            <p>Help me understand your vision so I can build it right</p>
+        </div>
+        
+        <form id="requirementsForm" class="content">
+            
+            <!-- Project Name & Purpose -->
+            <div class="form-group">
+                <label for="project_name_purpose">What is the software called and what's its main purpose?</label>
+                <textarea id="project_name_purpose" name="project_name_purpose" placeholder="e.g., 'Task Manager — a tool to organize team projects and track deadlines'"></textarea>
+                <div class="textarea-label">Be specific about what problem it solves</div>
+            </div>
+
+            <!-- Users -->
+            <div class="form-group">
+                <label>Who will use this software?</label>
+                <div class="multi-grid" id="users-group">
+                    <button type="button" class="card-option multi-select" data-name="users" data-value="just_you">
+                        <div class="card-title">👤 Just me</div>
+                        <div class="card-subtitle">Personal tool</div>
+                    </button>
+                    <button type="button" class="card-option multi-select" data-name="users" data-value="small_team">
+                        <div class="card-title">👥 Small team</div>
+                        <div class="card-subtitle">2–10 people</div>
+                    </button>
+                    <button type="button" class="card-option multi-select" data-name="users" data-value="department">
+                        <div class="card-title">🏢 Department</div>
+                        <div class="card-subtitle">10–100+ people</div>
+                    </button>
+                    <button type="button" class="card-option multi-select" data-name="users" data-value="public">
+                        <div class="card-title">🌐 Public/External</div>
+                        <div class="card-subtitle">Customers or end-users</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scope -->
+            <div class="form-group">
+                <label>What's your scope priority?</label>
+                <div class="multi-grid" id="scope-group">
+                    <button type="button" class="card-option" data-name="scope" data-value="mvp">
+                        <div class="card-title">🚀 MVP first</div>
+                        <div class="card-subtitle">Core features, launch fast</div>
+                    </button>
+                    <button type="button" class="card-option" data-name="scope" data-value="comprehensive">
+                        <div class="card-title">📚 Full-featured</div>
+                        <div class="card-subtitle">All ideas included</div>
+                    </button>
+                    <button type="button" class="card-option" data-name="scope" data-value="flexible">
+                        <div class="card-title">⚙️ Flexible</div>
+                        <div class="card-subtitle">Build incrementally</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Core Features -->
+            <div class="form-group">
+                <label for="core_features">What are the 3–5 core features this needs?</label>
+                <textarea id="core_features" name="core_features" placeholder="e.g., 'User login, project creation, task assignment, progress tracking, team notifications'"></textarea>
+                <div class="textarea-label">List them roughly, separated by commas or line breaks</div>
+            </div>
+
+            <!-- Integrations -->
+            <div class="form-group">
+                <label for="integrations">Does this need to connect to or replace anything existing?</label>
+                <textarea id="integrations" name="integrations" placeholder="e.g., 'Pull data from our CRM', 'Sync with Slack', 'Replace our spreadsheet system', 'Standalone is fine'"></textarea>
+            </div>
+
+            <!-- Tech Preference -->
+            <div class="form-group">
+                <label>What's the technical setup you prefer?</label>
+                <div class="multi-grid" id="tech-group">
+                    <button type="button" class="card-option" data-name="tech_preference" data-value="no_preference">
+                        <div class="card-title">❓ No preference</div>
+                        <div class="card-subtitle">Use what makes sense</div>
+                    </button>
+                    <button type="button" class="card-option" data-name="tech_preference" data-value="web_browser">
+                        <div class="card-title">🌐 Web app</div>
+                        <div class="card-subtitle">Browser-based</div>
+                    </button>
+                    <button type="button" class="card-option" data-name="tech_preference" data-value="desktop">
+                        <div class="card-title">🖥️ Desktop app</div>
+                        <div class="card-subtitle">Windows/Mac installed</div>
+                    </button>
+                    <button type="button" class="card-option" data-name="tech_preference" data-value="mobile">
+                        <div class="card-title">📱 Mobile app</div>
+                        <div class="card-subtitle">iOS/Android native</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Budget & Timeline -->
+            <div class="form-group">
+                <label for="budget_timeline">Budget and timeline?</label>
+                <textarea id="budget_timeline" name="budget_timeline" placeholder="e.g., 'Free to build with existing tools', '2–4 weeks', 'Budget for hosting: $50/month', 'No time pressure'"></textarea>
+            </div>
+
+            <!-- Scale -->
+            <div class="form-group">
+                <label>How many users or how much data are we talking about?</label>
+                <div class="options" id="scale-group">
+                    <button type="button" class="option-btn" data-name="scale" data-value="tiny">Tiny (just me)</button>
+                    <button type="button" class="option-btn" data-name="scale" data-value="small">Small (&lt;100 users)</button>
+                    <button type="button" class="option-btn" data-name="scale" data-value="medium">Medium (100–1000 users)</button>
+                    <button type="button" class="option-btn" data-name="scale" data-value="large">Large (1000+ users)</button>
+                </div>
+            </div>
+
+            <!-- Concerns -->
+            <div class="form-group">
+                <label for="concerns">Any specific concerns or blockers?</label>
+                <textarea id="concerns" name="concerns" placeholder="e.g., 'Must comply with HIPAA', 'Data stays on-premise', 'Needs to work offline', 'Security is critical'"></textarea>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                ✓ Form submitted! Copy the text below to share with your developer.
+            </div>
+
+        </form>
+
+        <div class="footer">
+            <button type="button" class="btn btn-secondary" onclick="clearForm()">Clear</button>
+            <button type="button" class="btn btn-primary" onclick="submitForm()">Submit & Export</button>
+        </div>
+    </div>
+
+    <script>
+        // Handle single-select options
+        document.querySelectorAll('[data-name="scope"], [data-name="tech_preference"], [data-name="scale"]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const group = btn.getAttribute('data-name');
+                document.querySelectorAll(`[data-name="${group}"]`).forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+            });
+        });
+
+        // Handle multi-select options
+        document.querySelectorAll('[data-name="users"]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                btn.classList.toggle('selected');
+            });
+        });
+
+        function getFormData() {
+            const formData = {};
+            
+            // Text inputs
+            ['project_name_purpose', 'core_features', 'integrations', 'budget_timeline', 'concerns'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el.value.trim()) {
+                    formData[id] = el.value.trim();
+                }
+            });
+            
+            // Single select
+            ['scope', 'tech_preference', 'scale'].forEach(name => {
+                const selected = document.querySelector(`[data-name="${name}"].selected`);
+                if (selected) {
+                    formData[name] = selected.getAttribute('data-value');
+                }
+            });
+            
+            // Multi-select
+            const usersSelected = Array.from(document.querySelectorAll('[data-name="users"].selected'))
+                .map(el => el.getAttribute('data-value'));
+            if (usersSelected.length > 0) {
+                formData['users'] = usersSelected;
+            }
+            
+            return formData;
+        }
+
+        function formatOutput() {
+            const data = getFormData();
+            let output = '📋 SOFTWARE PROJECT REQUIREMENTS\n';
+            output += '================================\n\n';
+            
+            if (data.project_name_purpose) {
+                output += `Project Name & Purpose:\n${data.project_name_purpose}\n\n`;
+            }
+            
+            if (data.users) {
+                output += `Users: ${Array.isArray(data.users) ? data.users.join(', ') : data.users}\n\n`;
+            }
+            
+            if (data.scope) {
+                output += `Scope: ${data.scope}\n\n`;
+            }
+            
+            if (data.core_features) {
+                output += `Core Features:\n${data.core_features}\n\n`;
+            }
+            
+            if (data.integrations) {
+                output += `Integrations:\n${data.integrations}\n\n`;
+            }
+            
+            if (data.tech_preference) {
+                output += `Tech Preference: ${data.tech_preference}\n\n`;
+            }
+            
+            if (data.budget_timeline) {
+                output += `Budget & Timeline:\n${data.budget_timeline}\n\n`;
+            }
+            
+            if (data.scale) {
+                output += `Scale: ${data.scale}\n\n`;
+            }
+            
+            if (data.concerns) {
+                output += `Concerns:\n${data.concerns}\n`;
+            }
+            
+            return output;
+        }
+
+        function submitForm() {
+            const output = formatOutput();
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(output).then(() => {
+                const msg = document.getElementById('successMessage');
+                msg.classList.add('show');
+                
+                // Show a text area for easy copying
+                const textArea = document.createElement('textarea');
+                textArea.value = output;
+                textArea.style.width = '100%';
+                textArea.style.height = '200px';
+                textArea.style.marginTop = '16px';
+                textArea.style.padding = '12px';
+                textArea.style.fontFamily = 'monospace';
+                textArea.style.fontSize = '12px';
+                textArea.style.borderRadius = '8px';
+                textArea.style.border = '1px solid #ddd';
+                
+                msg.appendChild(textArea);
+                
+                // Focus and select
+                setTimeout(() => {
+                    textArea.select();
+                }, 100);
+            }).catch(() => {
+                alert('Copied! Share this with your developer.');
+            });
+        }
+
+        function clearForm() {
+            if (confirm('Clear all form data?')) {
+                document.getElementById('requirementsForm').reset();
+                document.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+                document.getElementById('successMessage').classList.remove('show');
+            }
+        }
+
+        // Prevent form submission
+        document.getElementById('requirementsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
